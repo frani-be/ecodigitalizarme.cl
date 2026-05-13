@@ -1,0 +1,272 @@
+---
+import Base from '@/layouts/Base.astro';
+
+const servicios = [
+  {
+    id: 'diagnostico',
+    icono: '🔍',
+    nombre: 'Eco-Diagnóstico Express',
+    precio: '$85.000',
+    descripcionCorta: 'Auditoría de velocidad, huella de carbono digital y UX básica.',
+    descripcionLarga: 'No necesitas cambiar todo de golpe. Primero, necesitas saber qué está fallando. En el Eco-Diagnóstico analizamos tres pilares: rendimiento y experiencia de usuario, visibilidad en Google y eficiencia energética. El resultado no es un PDF técnico inentendible: es una Hoja de Ruta Pedagógica que te explica en lenguaje simple qué ajustar para que tu sitio pase de ser un costo de energía a una herramienta que captura clientes.',
+    incluye: [
+      'Análisis de velocidad y Core Web Vitals',
+      'Evaluación de huella de carbono digital',
+      'Auditoría de UX: dónde se frustra el usuario',
+      'Revisión SEO on-page básica',
+      'Hoja de ruta de mejoras con prioridades claras',
+      'Sesión de entrega de 30 minutos (zoom o presencial)',
+    ],
+    ideal: 'Emprendedores que quieren saber la verdad sobre su presencia digital antes de invertir en cambios.',
+    etiqueta: 'Puerta de entrada',
+  },
+  {
+    id: 'puente',
+    icono: '🛠',
+    nombre: 'Plan Puente Digital',
+    precio: '$280.000',
+    descripcionCorta: 'Optimización completa de SEO y CRO para tu sitio actual.',
+    descripcionLarga: 'Si tienes un sitio que funciona pero no convierte, este plan es para ti. Trabajamos sobre lo que ya tienes: mejoramos la velocidad, la estructura SEO, los textos y el flujo de usuario para que tu sitio pase de ser un folleto digital a una herramienta de ventas activa.',
+    incluye: [
+      'Eco-Diagnóstico Express incluido',
+      'Optimización de velocidad y Core Web Vitals',
+      'Reestructuración SEO on-page completa',
+      'Mejora de textos y jerarquía visual (CRO)',
+      'Configuración de Google Search Console y Analytics',
+      'Capacitación de 1 hora para gestión autónoma',
+    ],
+    ideal: 'Negocios con web existente que saben que algo no funciona pero no saben exactamente qué.',
+    etiqueta: 'Optimización',
+  },
+  {
+    id: 'greentech',
+    icono: '🌿',
+    nombre: 'Estructura Green-Tech',
+    precio: '$550.000',
+    descripcionCorta: 'Desarrollo web desde cero en GitHub Pages. Hosting $0 para siempre.',
+    descripcionLarga: 'Una web hecha en GitHub Pages no consume energía cuando nadie la visita, carga en menos de 1 segundo y es prácticamente imposible de hackear. Eso no es solo tecnología: es coherencia con los valores de tu marca. Además, el hosting es $0 para siempre, lo que significa que en 2 años habrás ahorrado más de $300.000 respecto a una web tradicional con hosting mensual.',
+    incluye: [
+      'Diseño personalizado alineado con tu identidad de marca',
+      'Desarrollo en GitHub Pages (HTML estático de alto rendimiento)',
+      'Configuración de dominio (.cl o el que tengas)',
+      'SEO técnico y on-page completo',
+      'Velocidad de carga < 1 segundo',
+      'Capacitación grabada para actualizar contenido sin código',
+      'Garantía de 30 días para ajustes',
+    ],
+    ideal: 'Pymes sustentables que quieren una web que refleje sus valores: rápida, limpia y sin costos ocultos.',
+    etiqueta: 'Más popular',
+    destacado: true,
+  },
+  {
+    id: 'zeropaper',
+    icono: '⚡',
+    nombre: 'Intranet Zero Paper',
+    precio: 'Desde $450.000',
+    descripcionCorta: 'Software a medida para digitalizar tu operación interna.',
+    descripcionLarga: 'Si tu empresa sigue gestionando pedidos en cuadernos, clientes en planillas Excel y reportes a mano, estás perdiendo tiempo, cometiendo errores y contradiciendo tus propios valores. La Intranet Zero Paper es una herramienta a tu medida: no te adaptas tú a ella, ella se adapta a ti. Liviana, privada y diseñada para que cualquier persona de tu equipo la use sin entrenamiento técnico.',
+    incluye: [
+      'Levantamiento de procesos internos',
+      'Diseño de base de datos y flujos de trabajo',
+      'Desarrollo de interfaz intuitiva (si sabes usar WhatsApp, sabes usar esto)',
+      'Módulos a medida: inventario, CRM, reportes automáticos, etc.',
+      'Acceso privado desde cualquier dispositivo',
+      'Capacitación grabada para el equipo',
+    ],
+    ideal: 'Empresas con crecimiento que necesitan dejar atrás el caos administrativo y escalar con orden.',
+    etiqueta: 'Transformación operativa',
+  },
+  {
+    id: 'soporte',
+    icono: '🔄',
+    nombre: 'Sustentabilidad Digital Continua',
+    precio: '$45.000/mes',
+    descripcionCorta: 'Tu Departamento de Tecnología externo. Sin sorpresas, sin abandonos.',
+    descripcionLarga: 'Un sitio web o una intranet no son estatuas de piedra. Cambian, se actualizan, pueden fallar y el mundo digital evoluciona. Este plan te da la tranquilidad de saber que hay alguien monitoreando tu infraestructura digital, traduciendo tus métricas y resolviendo los problemas antes de que los notes. Menos de lo que cuesta una cena para dos, pero protege una inversión de cientos de miles de pesos.',
+    incluye: [
+      'Actualizaciones de seguridad mensuales',
+      'Monitoreo de velocidad y rendimiento',
+      'Sesión mensual de 30 min: revisión de métricas en lenguaje simple',
+      '2 ajustes de contenido por mes (banners, textos, imágenes)',
+      'Prioridad en respuesta ante incidentes (24h)',
+      'Informe mensual de huella de carbono digital',
+    ],
+    ideal: 'Clientes de ecodigitalizarme que quieren mantener su inversión en óptimas condiciones sin depender de urgencias.',
+    etiqueta: 'Recurrente',
+  },
+];
+---
+
+<Base
+  titulo="Servicios"
+  descripcion="Eco-Diagnóstico, desarrollo web en GitHub Pages, software a medida y soporte mensual. Tecnología sostenible para Pymes con propósito."
+>
+  <section class="page-hero seccion seccion--crema">
+    <div class="contenedor">
+      <div class="etiqueta" style="margin-bottom: 1.25rem;">Lo que ofrezco</div>
+      <h1>Servicios de digitalización sostenible</h1>
+      <p>Cada servicio está diseñado para que puedas entrar con poco riesgo, entender lo que tienes y crecer con autonomía.</p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor servicios-lista">
+      {servicios.map((s, i) => (
+        <article class:list={['servicio-detalle', { 'servicio-detalle--destacado': s.destacado }]} id={s.id}>
+          <div class="servicio-detalle__header">
+            <div class="servicio-detalle__icono-wrap">
+              <span class="servicio-detalle__icono">{s.icono}</span>
+            </div>
+            <div>
+              <div class="etiqueta" style="margin-bottom: 0.6rem;">{s.etiqueta}</div>
+              <h2>{s.nombre}</h2>
+              <p class="servicio-detalle__precio">{s.precio}</p>
+            </div>
+          </div>
+
+          <p class="servicio-detalle__descripcion">{s.descripcionLarga}</p>
+
+          <div class="servicio-detalle__incluye">
+            <h4>¿Qué incluye?</h4>
+            <ul>
+              {s.incluye.map(item => (
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#E8F5EE"/><path d="M5 8l2 2 4-4" stroke="#5BAF83" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="servicio-detalle__ideal">
+            <strong>Ideal para:</strong> {s.ideal}
+          </div>
+
+          <a href="/contacto" class:list={['btn', s.destacado ? 'btn--primario' : 'btn--secundario']}>
+            Me interesa este servicio →
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="seccion seccion--crema">
+    <div class="contenedor centrado">
+      <h2>¿No sabes por cuál empezar?</h2>
+      <p style="margin-inline: auto; margin-bottom: 2rem;">El Eco-Diagnóstico Express es siempre la mejor puerta de entrada. Primero entendemos qué tienes, después decidimos qué hacer.</p>
+      <a href="/contacto" class="btn btn--primario">Empezar con el diagnóstico →</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+.page-hero {
+  padding-block: 4rem;
+}
+
+.page-hero h1 {
+  margin-bottom: 1rem;
+  max-width: 18ch;
+}
+
+.page-hero p {
+  font-size: 1.1rem;
+  max-width: 55ch;
+}
+
+.servicios-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.servicio-detalle {
+  background: var(--blanco);
+  border: 1px solid rgba(61,68,71,0.08);
+  border-radius: var(--radio-lg);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.servicio-detalle--destacado {
+  border-color: var(--verde-menta);
+  box-shadow: 0 0 0 1px var(--verde-menta), var(--sombra-md);
+}
+
+.servicio-detalle__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.servicio-detalle__icono-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radio-md);
+  background-color: var(--verde-claro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.servicio-detalle__icono { font-size: 1.75rem; line-height: 1; }
+
+.servicio-detalle__header h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.servicio-detalle__precio {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--verde-oscuro);
+  max-width: none;
+}
+
+.servicio-detalle__descripcion {
+  max-width: 70ch;
+  line-height: 1.7;
+}
+
+.servicio-detalle__incluye h4 {
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gris-medio);
+}
+
+.servicio-detalle__incluye ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.5rem 2rem;
+}
+
+.servicio-detalle__incluye li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--gris-oscuro);
+}
+
+.servicio-detalle__incluye li svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.servicio-detalle__ideal {
+  font-size: 0.9rem;
+  color: var(--gris-medio);
+  background-color: var(--crema);
+  border-radius: var(--radio-md);
+  padding: 0.75rem 1rem;
+}
+
+.servicio-detalle__ideal strong {
+  color: var(--gris-oscuro);
+}
+</style>

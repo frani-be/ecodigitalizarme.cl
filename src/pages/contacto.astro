@@ -1,0 +1,255 @@
+---
+import Base from '@/layouts/Base.astro';
+---
+
+<Base
+  titulo="Contacto"
+  descripcion="Cuéntame de tu proyecto. Respondo en menos de 24 horas con una propuesta honesta y sin compromiso."
+>
+  <section class="page-hero seccion seccion--crema">
+    <div class="contenedor">
+      <div class="etiqueta" style="margin-bottom: 1.25rem;">Hablemos</div>
+      <h1>Cuéntame de tu proyecto</h1>
+      <p>Respondo en menos de 24 horas. Sin venderte nada que no necesites.</p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor contacto-grid">
+      <div class="contacto-info">
+        <h2>¿Qué pasa después de que me escribes?</h2>
+        <ol class="proceso-lista">
+          {[
+            { paso: '01', titulo: 'Te respondo en 24h', texto: 'Leo tu mensaje con atención y te confirmo recepción con una pregunta o dos para entender mejor tu situación.' },
+            { paso: '02', titulo: 'Llamada de 20 minutos', texto: 'Conversamos por Zoom o teléfono. Sin presentación de ventas, solo escucho tu contexto y te hago preguntas honestas.' },
+            { paso: '03', titulo: 'Propuesta a tu medida', texto: 'Te envío una propuesta concreta con el servicio que más tiene sentido para tu etapa actual. Sin paquetes forzados.' },
+          ].map(item => (
+            <li class="proceso-item">
+              <div class="proceso-item__numero">{item.paso}</div>
+              <div>
+                <h4>{item.titulo}</h4>
+                <p>{item.texto}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div class="contacto-directo">
+          <h4>También puedes escribirme directo</h4>
+          <a href="mailto:hola@ecodigitalizarme.cl" class="contacto-directo__email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            hola@ecodigitalizarme.cl
+          </a>
+        </div>
+      </div>
+
+      <div class="contacto-formulario">
+        <form class="formulario" id="formularioContacto" novalidate>
+          <div class="campo">
+            <label for="nombre">Nombre *</label>
+            <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre" autocomplete="name" />
+          </div>
+
+          <div class="campo">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required placeholder="tu@email.com" autocomplete="email" />
+          </div>
+
+          <div class="campo">
+            <label for="empresa">Empresa o proyecto</label>
+            <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu Pyme o emprendimiento" />
+          </div>
+
+          <div class="campo">
+            <label for="servicio">¿Qué te interesa?</label>
+            <select id="servicio" name="servicio">
+              <option value="">Selecciona una opción</option>
+              <option value="diagnostico">Eco-Diagnóstico Express</option>
+              <option value="puente">Plan Puente Digital</option>
+              <option value="greentech">Estructura Green-Tech (web desde cero)</option>
+              <option value="zeropaper">Intranet Zero Paper</option>
+              <option value="soporte">Sustentabilidad Digital Continua</option>
+              <option value="pack">Pack con descuento</option>
+              <option value="nolosé">No sé, necesito orientación</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="mensaje">Cuéntame *</label>
+            <textarea id="mensaje" name="mensaje" required rows="5" placeholder="¿Cuál es tu situación actual? ¿Qué te gustaría lograr?"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primario" style="width: 100%; justify-content: center;">
+            Enviar mensaje →
+          </button>
+
+          <p class="formulario__nota">
+            * Campos obligatorios. Tu información no se comparte con terceros.
+          </p>
+
+          <div class="formulario__exito" id="formExito" hidden>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#E8F5EE"/><path d="M7 12l3.5 3.5L17 9" stroke="#5BAF83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div>
+              <strong>¡Mensaje enviado!</strong>
+              <p>Te respondo en menos de 24 horas. Revisa tu bandeja de entrada (y la de spam, por si acaso).</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('formularioContacto') as HTMLFormElement;
+  const exito = document.getElementById('formExito');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    await new Promise(r => setTimeout(r, 800));
+
+    form.style.display = 'none';
+    exito?.removeAttribute('hidden');
+  });
+</script>
+
+<style>
+.page-hero { padding-block: 4rem; }
+.page-hero h1 { margin-bottom: 1rem; }
+
+.contacto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .contacto-grid { grid-template-columns: 1fr; gap: 3rem; }
+}
+
+.contacto-info h2 { font-size: 1.4rem; margin-bottom: 2rem; }
+
+.proceso-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.proceso-item {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.proceso-item__numero {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--verde-claro);
+  color: var(--verde-oscuro);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.proceso-item h4 { margin-bottom: 0.25rem; font-size: 0.95rem; }
+.proceso-item p { font-size: 0.875rem; }
+
+.contacto-directo h4 {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gris-medio);
+  margin-bottom: 0.75rem;
+}
+
+.contacto-directo__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--gris-oscuro);
+  font-size: 1rem;
+  transition: color var(--transicion);
+}
+
+.contacto-directo__email:hover { color: var(--verde-oscuro); }
+
+/* FORMULARIO */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.campo label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gris-oscuro);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  font-family: var(--fuente);
+  font-size: 0.95rem;
+  color: var(--gris-oscuro);
+  background-color: var(--blanco);
+  border: 1.5px solid rgba(61,68,71,0.2);
+  border-radius: var(--radio-md);
+  padding: 0.7rem 1rem;
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+  width: 100%;
+  appearance: none;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder { color: var(--gris-claro); }
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--verde-menta);
+  box-shadow: 0 0 0 3px rgba(125, 201, 160, 0.15);
+}
+
+.campo textarea { resize: vertical; min-height: 120px; }
+
+.formulario__nota {
+  font-size: 0.775rem;
+  color: var(--gris-claro);
+  text-align: center;
+  max-width: none;
+  margin-top: -0.5rem;
+}
+
+.formulario__exito {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background-color: var(--verde-claro);
+  border: 1px solid var(--verde-menta);
+  border-radius: var(--radio-lg);
+  padding: 1.5rem;
+}
+
+.formulario__exito svg { flex-shrink: 0; margin-top: 2px; }
+.formulario__exito strong { display: block; color: var(--gris-oscuro); margin-bottom: 0.25rem; }
+.formulario__exito p { font-size: 0.875rem; max-width: none; }
+</style>

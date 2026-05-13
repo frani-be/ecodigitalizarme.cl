@@ -1,0 +1,543 @@
+---
+import Base from '@/layouts/Base.astro';
+
+const servicios = [
+  {
+    id: 'diagnostico',
+    icono: '🔍',
+    nombre: 'Eco-Diagnóstico Express',
+    descripcion: 'Auditoría de velocidad, huella de carbono digital y UX de tu sitio actual. Recibes un plan de acción claro, sin tecnicismos.',
+    precio: '$85.000',
+    etiqueta: 'Puerta de entrada',
+    href: '/servicios#diagnostico',
+  },
+  {
+    id: 'greentech',
+    icono: '🌿',
+    nombre: 'Estructura Green-Tech',
+    descripcion: 'Sitio web desde cero en GitHub Pages. Hosting $0 para siempre, carga instantánea y huella de carbono mínima.',
+    precio: '$550.000',
+    etiqueta: 'Más popular',
+    href: '/servicios#greentech',
+    destacado: true,
+  },
+  {
+    id: 'zeropaper',
+    icono: '⚡',
+    nombre: 'Intranet Zero Paper',
+    descripcion: 'Digitaliza tus procesos internos con software a medida. Adiós a los Excel interminables y los cuadernos perdidos.',
+    precio: 'Desde $450.000',
+    etiqueta: 'Transformación',
+    href: '/servicios#zeropaper',
+  },
+];
+
+const porQues = [
+  {
+    icono: '🌱',
+    titulo: 'Coherencia con tu propósito',
+    texto: 'Tu web en GitHub Pages no contamina con servidores encendidos 24/7. Tu tecnología es tan verde como tu producto.',
+  },
+  {
+    icono: '🎓',
+    titulo: 'Enfoque pedagógico',
+    texto: 'No creo cajas negras. Te explico qué tienes, cómo funciona y cómo gestionarlo. Tú ganas autonomía, no dependencia.',
+  },
+  {
+    icono: '💸',
+    titulo: 'Ahorro real',
+    texto: 'Sin hosting mensual, sin licencias caras, sin cobros ocultos. Lo que ahorras en tecnología, lo reinviertes en tu propósito.',
+  },
+  {
+    icono: '🔒',
+    titulo: 'Sin humo, sin rodeos',
+    texto: 'Diagnóstico honesto, propuesta clara y resultados medibles. Si algo no te conviene, te lo digo antes de que lo contrates.',
+  },
+];
+
+const testimonios = [
+  {
+    texto: 'Pasamos de tener una web que tardaba 8 segundos en cargar a una que carga en menos de 1. Y además entendí por qué pasaba. Eso no te lo da ninguna agencia.',
+    nombre: 'Proyecto Idea-tec',
+    rol: 'Pyme de tecnología sustentable, Santiago',
+  },
+];
+---
+
+<Base
+  titulo="ecodigitalizarme"
+  descripcion="Tu puente de digitalización sostenible. Sitios web rápidos y ecológicos, software a medida e igualar la tecnología con el propósito de tu Pyme sustentable."
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="contenedor hero__inner">
+      <div class="hero__contenido">
+        <div class="etiqueta" style="margin-bottom: 1.5rem;">Digitalización sostenible para Pymes</div>
+        <h1>Tu tecnología, <span class="texto-verde">tan verde</span> como tu propósito</h1>
+        <p class="hero__bajada">
+          Sitios web que no contaminan, software que elimina el papel y acompañamiento pedagógico para que la tecnología no te frene. Hecho para emprendedores que quieren cambiar el mundo.
+        </p>
+        <div class="hero__ctas">
+          <a href="/contacto" class="btn btn--primario">Quiero mi diagnóstico gratuito →</a>
+          <a href="/servicios" class="btn btn--secundario">Ver servicios</a>
+        </div>
+        <p class="hero__social-proof">
+          <span class="hero__dot"></span>
+          Emprendedores sustentables en Santiago ya digitalizaron su negocio con ecodigitalizarme
+        </p>
+      </div>
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero__card-flotante hero__card-flotante--1">
+          <span>⚡</span>
+          <div>
+            <strong>+320%</strong>
+            <small>velocidad de carga</small>
+          </div>
+        </div>
+        <div class="hero__ilustracion">
+          <svg viewBox="0 0 420 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Pantalla / dispositivo -->
+            <rect x="60" y="40" width="300" height="200" rx="16" fill="white" stroke="#E8F5EE" stroke-width="2"/>
+            <rect x="60" y="40" width="300" height="32" rx="16" fill="#F8F8F6"/>
+            <rect x="60" y="55" width="300" height="17" fill="#F8F8F6"/>
+            <circle cx="80" cy="56" r="5" fill="#C8CBCC"/>
+            <circle cx="96" cy="56" r="5" fill="#C8CBCC"/>
+            <circle cx="112" cy="56" r="5" fill="#7DC9A0"/>
+            <!-- Contenido de la "web" -->
+            <rect x="80" y="85" width="120" height="12" rx="6" fill="#E8F5EE"/>
+            <rect x="80" y="104" width="200" height="8" rx="4" fill="#F0F0EE"/>
+            <rect x="80" y="118" width="170" height="8" rx="4" fill="#F0F0EE"/>
+            <rect x="80" y="142" width="80" height="28" rx="14" fill="#7DC9A0"/>
+            <rect x="170" y="142" width="80" height="28" rx="14" fill="#F8F8F6" stroke="#E0E0DE" stroke-width="1.5"/>
+            <!-- Hoja con circuito (elemento decorativo marca) -->
+            <g transform="translate(220, 170) scale(0.9)">
+              <path d="M60 10C35 10 10 35 10 60C10 72 15 83 24 90L32 82C25 76 20 69 20 60C20 38 38 20 60 18C82 16 100 33 104 55C107 70 101 85 90 94L82 86C91 78 95 65 92 52C88 37 74 28 60 30" stroke="#7DC9A0" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <circle cx="44" cy="50" r="4" fill="#7DC9A0"/>
+              <circle cx="64" cy="42" r="4" fill="#7DC9A0"/>
+              <circle cx="74" cy="66" r="4" fill="#7DC9A0"/>
+              <circle cx="52" cy="72" r="4" fill="#7DC9A0"/>
+              <line x1="48" y1="50" x2="64" y2="42" stroke="#7DC9A0" stroke-width="2.5"/>
+              <line x1="64" y1="46" x2="74" y2="66" stroke="#7DC9A0" stroke-width="2.5"/>
+              <line x1="52" y1="72" x2="74" y2="66" stroke="#7DC9A0" stroke-width="2.5"/>
+              <line x1="44" y1="54" x2="52" y2="72" stroke="#7DC9A0" stroke-width="2.5"/>
+            </g>
+            <!-- Móvil -->
+            <rect x="285" y="200" width="80" height="140" rx="14" fill="white" stroke="#E8F5EE" stroke-width="2"/>
+            <rect x="293" y="218" width="64" height="90" rx="8" fill="#F8F8F6"/>
+            <rect x="299" y="224" width="40" height="8" rx="4" fill="#E8F5EE"/>
+            <rect x="299" y="238" width="52" height="6" rx="3" fill="#F0F0EE"/>
+            <rect x="299" y="250" width="40" height="6" rx="3" fill="#F0F0EE"/>
+            <rect x="299" y="266" width="52" height="20" rx="10" fill="#7DC9A0"/>
+            <rect x="305" y="318" width="24" height="4" rx="2" fill="#C8CBCC"/>
+            <!-- Líneas de conexión decorativas -->
+            <line x1="360" y1="200" x2="340" y2="240" stroke="#E8F5EE" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <circle cx="160" cy="290" r="40" fill="#E8F5EE" opacity="0.6"/>
+            <circle cx="50" cy="180" r="24" fill="#E8F5EE" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="hero__card-flotante hero__card-flotante--2">
+          <span>🌿</span>
+          <div>
+            <strong>Hosting $0</strong>
+            <small>para siempre</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMA + SOLUCIÓN (3 columnas) -->
+  <section class="seccion seccion--crema">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <h2>La incoherencia que frena a tu marca</h2>
+        <p>Muchas Pymes sustentables tienen una misión poderosa pero una presencia digital que trabaja en su contra. ¿Te suena?</p>
+      </div>
+      <div class="grid-3">
+        {[
+          { icono: '🐌', problema: 'Mi web tarda siglos en cargar', solucion: 'Desarrollo en GitHub Pages: carga instantánea, hosting $0 y huella de carbono mínima.' },
+          { icono: '🔍', problema: 'Google no me encuentra aunque mi producto sea bueno', solucion: 'SEO + AEO: apareces en Google y en las respuestas de ChatGPT, Gemini y Perplexity.' },
+          { icono: '📋', problema: 'Todo lo gestiono en Excel y en papel', solucion: 'Intranet a medida: tu operación digitalizada, liviana y coherente con tus valores verdes.' },
+        ].map(item => (
+          <div class="card problema-card">
+            <div class="problema-card__icono">{item.icono}</div>
+            <p class="problema-card__problema">"{item.problema}"</p>
+            <div class="divisor"></div>
+            <p class="problema-card__solucion">{item.solucion}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS PRINCIPALES -->
+  <section class="seccion" id="servicios">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <h2>La escalera que digitaliza tu negocio</h2>
+        <p>Cada servicio está diseñado para que puedas entrar con poco riesgo y crecer cuando estés listo.</p>
+      </div>
+      <div class="grid-3">
+        {servicios.map(s => (
+          <div class:list={['card servicio-card', { 'servicio-card--destacado': s.destacado }]}>
+            {s.destacado && <div class="servicio-card__badge">Más popular</div>}
+            <div class="servicio-card__icono">{s.icono}</div>
+            <div class="etiqueta" style="margin-bottom: 1rem;">{s.etiqueta}</div>
+            <h3>{s.nombre}</h3>
+            <p>{s.descripcion}</p>
+            <div class="servicio-card__precio">{s.precio}</div>
+            <a href={s.href} class:list={['btn', s.destacado ? 'btn--primario' : 'btn--secundario']} style="width: 100%; justify-content: center; margin-top: auto;">
+              Ver más →
+            </a>
+          </div>
+        ))}
+      </div>
+      <div class="centrado" style="margin-top: 2.5rem;">
+        <a href="/servicios" class="btn btn--secundario">Ver todos los servicios</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ ECODIGITALIZARME -->
+  <section class="seccion seccion--oscura">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <h2>No soy una agencia más</h2>
+        <p style="color: var(--gris-claro);">Trabajo con emprendedores sustentables porque entiendo que su tecnología debe ser coherente con su propósito.</p>
+      </div>
+      <div class="grid-2">
+        {porQues.map(item => (
+          <div class="por-que-item">
+            <div class="por-que-item__icono">{item.icono}</div>
+            <div>
+              <h4>{item.titulo}</h4>
+              <p>{item.texto}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIO -->
+  {testimonios.map(t => (
+    <section class="seccion seccion--verde">
+      <div class="contenedor">
+        <div class="testimonio">
+          <blockquote>
+            <p>"{t.texto}"</p>
+          </blockquote>
+          <cite>
+            <strong>{t.nombre}</strong>
+            <span>{t.rol}</span>
+          </cite>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- BLOG PREVIEW -->
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <h2>Aprende sin enredarte</h2>
+        <p>Artículos donde traduzco la tecnología al lenguaje de los emprendedores con propósito.</p>
+      </div>
+      <div class="grid-3">
+        {[
+          {
+            href: '/blog/huella-carbono-digital',
+            categoria: 'Huella digital',
+            titulo: '¿Tu web está contaminando? Cómo medir la huella de carbono de tu sitio',
+            descripcion: 'Cada segundo de carga innecesaria consume energía. Te explico cómo saberlo y qué hacer.',
+            tiempo: '4 min',
+          },
+          {
+            href: '/blog/que-es-github-pages',
+            categoria: 'Herramientas',
+            titulo: 'GitHub Pages: el hosting gratuito que ninguna agencia te va a recomendar',
+            descripcion: 'Por qué los sitios en GitHub Pages cargan más rápido, no se hackean y no te cobran mensualmente.',
+            tiempo: '5 min',
+          },
+          {
+            href: '/blog/seo-para-pymes-sustentables',
+            categoria: 'SEO',
+            titulo: 'Cómo aparecer en Google (y en ChatGPT) si eres una Pyme sustentable',
+            descripcion: 'El SEO ya no es solo para Google. Te enseño a aparecer donde tu cliente busca hoy.',
+            tiempo: '6 min',
+          },
+        ].map(post => (
+          <a href={post.href} class="card blog-card">
+            <div class="etiqueta" style="margin-bottom: 0.75rem;">{post.categoria}</div>
+            <h3 class="blog-card__titulo">{post.titulo}</h3>
+            <p>{post.descripcion}</p>
+            <span class="blog-card__tiempo">{post.tiempo} de lectura →</span>
+          </a>
+        ))}
+      </div>
+      <div class="centrado" style="margin-top: 2.5rem;">
+        <a href="/blog" class="btn btn--secundario">Ver todos los artículos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="seccion cta-final">
+    <div class="contenedor cta-final__inner">
+      <h2>¿Por dónde empiezo?</h2>
+      <p>Con el Eco-Diagnóstico Express. En 48 horas tienes un diagnóstico de tu sitio actual y un plan de acción concreto. Sin jerga técnica, sin compromiso de contratar.</p>
+      <div class="cta-final__acciones">
+        <a href="/contacto" class="btn btn--borde-blanco">Quiero mi diagnóstico — $85.000 →</a>
+        <a href="/precios" class="btn" style="color: rgba(255,255,255,0.75); font-size: 0.9rem;">Ver todos los precios</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+/* HERO */
+.hero {
+  padding-block: clamp(4rem, 10vw, 7rem);
+  overflow: hidden;
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .hero__inner { grid-template-columns: 1fr; gap: 3rem; }
+  .hero__visual { order: -1; max-width: 480px; margin-inline: auto; }
+}
+
+.hero__contenido h1 {
+  margin-bottom: 1.25rem;
+}
+
+.hero__bajada {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  max-width: 48ch;
+}
+
+.hero__ctas {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.hero__social-proof {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--gris-medio);
+  max-width: none;
+}
+
+.hero__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--verde-menta);
+  flex-shrink: 0;
+  animation: pulso 2s ease-in-out infinite;
+}
+
+@keyframes pulso {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.85); }
+}
+
+.hero__visual {
+  position: relative;
+}
+
+.hero__ilustracion svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 32px rgba(61,68,71,0.08));
+}
+
+.hero__card-flotante {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--blanco);
+  border-radius: var(--radio-md);
+  padding: 0.6rem 1rem;
+  box-shadow: var(--sombra-md);
+  border: 1px solid rgba(61,68,71,0.07);
+  font-size: 0.8rem;
+  animation: flotar 3s ease-in-out infinite;
+}
+
+.hero__card-flotante strong { display: block; color: var(--gris-oscuro); font-weight: 700; font-size: 0.95rem; }
+.hero__card-flotante small { color: var(--gris-medio); }
+.hero__card-flotante--1 { top: 5%; left: -2%; animation-delay: 0s; }
+.hero__card-flotante--2 { bottom: 12%; right: -2%; animation-delay: 1.5s; }
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* PROBLEMA CARDS */
+.problema-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.problema-card__icono {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.problema-card__problema {
+  font-style: italic;
+  color: var(--gris-oscuro);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.problema-card__solucion {
+  color: var(--gris-medio);
+  font-size: 0.9rem;
+}
+
+/* SERVICIO CARDS */
+.servicio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: relative;
+}
+
+.servicio-card--destacado {
+  border-color: var(--verde-menta);
+  box-shadow: 0 0 0 1px var(--verde-menta), var(--sombra-md);
+}
+
+.servicio-card__badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--verde-menta);
+  color: var(--gris-oscuro);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.9rem;
+  border-radius: var(--radio-pill);
+  white-space: nowrap;
+}
+
+.servicio-card__icono { font-size: 2rem; line-height: 1; }
+
+.servicio-card h3 { font-size: 1.15rem; }
+
+.servicio-card__precio {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--gris-oscuro);
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+/* POR QUÉ */
+.por-que-item {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.por-que-item__icono {
+  font-size: 1.75rem;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.por-que-item h4 {
+  color: var(--blanco);
+  margin-bottom: 0.4rem;
+}
+
+/* TESTIMONIO */
+.testimonio {
+  max-width: 680px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.testimonio blockquote p {
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  font-weight: 500;
+  color: var(--gris-oscuro);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  max-width: none;
+}
+
+.testimonio cite {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  font-style: normal;
+  font-size: 0.9rem;
+}
+
+.testimonio cite strong { color: var(--gris-oscuro); }
+.testimonio cite span { color: var(--gris-medio); }
+
+/* BLOG CARDS */
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  cursor: pointer;
+  color: inherit;
+}
+
+.blog-card__titulo {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.blog-card__tiempo {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--verde-oscuro);
+  margin-top: auto;
+}
+
+/* CTA FINAL */
+.cta-final {
+  background: linear-gradient(135deg, var(--gris-oscuro) 0%, #2a3033 100%);
+}
+
+.cta-final__inner {
+  text-align: center;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.cta-final__inner h2 { color: var(--blanco); margin-bottom: 1rem; }
+.cta-final__inner > p { color: var(--gris-claro); margin-inline: auto; margin-bottom: 2rem; }
+
+.cta-final__acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+</style>

@@ -1,0 +1,203 @@
+---
+import Base from '@/layouts/Base.astro';
+
+const posts = [
+  {
+    href: '/blog/huella-carbono-digital',
+    categoria: 'Huella digital',
+    titulo: '¿Tu web está contaminando? Cómo medir la huella de carbono de tu sitio',
+    descripcion: 'Cada segundo de carga innecesaria consume energía en servidores que nunca se apagan. Te explico cómo medir el impacto de tu sitio y qué hacer para reducirlo.',
+    fecha: '2025-05-01',
+    tiempo: '4 min',
+  },
+  {
+    href: '/blog/que-es-github-pages',
+    categoria: 'Herramientas',
+    titulo: 'GitHub Pages: el hosting gratuito que ninguna agencia te va a recomendar',
+    descripcion: 'Por qué los sitios en GitHub Pages cargan más rápido, son prácticamente imposibles de hackear y no te cobran ni un peso de hosting mensual.',
+    fecha: '2025-05-08',
+    tiempo: '5 min',
+  },
+  {
+    href: '/blog/seo-para-pymes-sustentables',
+    categoria: 'SEO',
+    titulo: 'Cómo aparecer en Google (y en ChatGPT) si eres una Pyme sustentable',
+    descripcion: 'El SEO ya no es solo para Google. Hoy tu cliente también busca en ChatGPT, Gemini y Perplexity. Te explico cómo aparecer en todos lados.',
+    fecha: '2025-05-15',
+    tiempo: '6 min',
+  },
+  {
+    href: '/blog/pagespeed-sin-marearse',
+    categoria: 'Herramientas',
+    titulo: 'Cómo leer PageSpeed Insights sin marearte (guía para no-técnicos)',
+    descripcion: 'Google te da un número del 1 al 100. ¿Qué significa? ¿Qué pasa si tienes 45? Te traduzco las métricas más importantes en lenguaje humano.',
+    fecha: '2025-05-22',
+    tiempo: '5 min',
+  },
+  {
+    href: '/blog/digitalizar-procesos-sin-gastar',
+    categoria: 'Digitalización',
+    titulo: 'Cómo digitalizar los procesos de tu Pyme sin gastar una fortuna',
+    descripcion: 'Los Excel se rompen, los cuadernos se pierden y los WhatsApp grupales son un caos. Te muestro cómo pasar de eso a una operación digital limpia y accesible.',
+    fecha: '2025-05-29',
+    tiempo: '7 min',
+  },
+  {
+    href: '/blog/coherencia-digital',
+    categoria: 'Estrategia',
+    titulo: 'La incoherencia que nadie te nombra: tener una marca sustentable con una web sucia',
+    descripcion: 'Tu producto recicla, tu packaging es biodegradable, tu marca habla de cuidar el planeta. ¿Y tu web? ¿Cuánta energía consume sin que nadie te lo haya dicho?',
+    fecha: '2025-06-05',
+    tiempo: '4 min',
+  },
+];
+
+const categorias = ['Todos', ...new Set(posts.map(p => p.categoria))];
+---
+
+<Base
+  titulo="Blog"
+  descripcion="Artículos educativos sobre digitalización sostenible, SEO, herramientas y estrategia para Pymes con propósito. Sin tecnicismos, todo en lenguaje humano."
+>
+  <section class="page-hero seccion seccion--crema">
+    <div class="contenedor">
+      <div class="etiqueta" style="margin-bottom: 1.25rem;">Aprende sin enredarte</div>
+      <h1>Blog de ecodigitalizarme</h1>
+      <p>Tecnología, sustentabilidad y estrategia digital explicadas en lenguaje de emprendedores con propósito.</p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="blog-filtros" role="tablist" aria-label="Filtrar por categoría">
+        {categorias.map(cat => (
+          <button
+            class:list={['filtro-btn', { 'filtro-btn--activo': cat === 'Todos' }]}
+            data-categoria={cat}
+            role="tab"
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div class="blog-grid" id="blogGrid">
+        {posts.map(post => (
+          <a href={post.href} class="card blog-card-full" data-categoria={post.categoria}>
+            <div class="blog-card-full__header">
+              <div class="etiqueta">{post.categoria}</div>
+              <span class="blog-card-full__tiempo">{post.tiempo} de lectura</span>
+            </div>
+            <h2 class="blog-card-full__titulo">{post.titulo}</h2>
+            <p>{post.descripcion}</p>
+            <span class="blog-card-full__cta">Leer artículo →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--verde">
+    <div class="contenedor centrado">
+      <h2>¿Quieres que te avise cuando publique algo nuevo?</h2>
+      <p style="margin-inline: auto; margin-bottom: 2rem;">Escríbeme a hola@ecodigitalizarme.cl con el asunto "Newsletter" y te agrego a la lista. Sin spam, solo artículos que realmente sirven.</p>
+      <a href="mailto:hola@ecodigitalizarme.cl?subject=Newsletter" class="btn btn--secundario">
+        Quiero suscribirme →
+      </a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('.filtro-btn');
+  const cards = document.querySelectorAll<HTMLElement>('.blog-card-full');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('filtro-btn--activo'));
+      btn.classList.add('filtro-btn--activo');
+
+      const cat = btn.dataset.categoria;
+      cards.forEach(card => {
+        const visible = cat === 'Todos' || card.dataset.categoria === cat;
+        card.style.display = visible ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+<style>
+.page-hero { padding-block: 4rem; }
+.page-hero h1 { margin-bottom: 1rem; }
+
+.blog-filtros {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.filtro-btn {
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--radio-pill);
+  font-family: var(--fuente);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1.5px solid rgba(61,68,71,0.15);
+  background-color: var(--blanco);
+  color: var(--gris-medio);
+  transition: all var(--transicion);
+}
+
+.filtro-btn:hover,
+.filtro-btn--activo {
+  background-color: var(--verde-claro);
+  border-color: var(--verde-menta);
+  color: var(--verde-oscuro);
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.blog-card-full {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: inherit;
+  cursor: pointer;
+}
+
+.blog-card-full__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.blog-card-full__tiempo {
+  font-size: 0.775rem;
+  color: var(--gris-medio);
+  white-space: nowrap;
+}
+
+.blog-card-full__titulo {
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.blog-card-full p {
+  font-size: 0.875rem;
+  flex: 1;
+}
+
+.blog-card-full__cta {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--verde-oscuro);
+  margin-top: auto;
+}
+</style>

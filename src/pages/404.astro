@@ -1,0 +1,51 @@
+---
+import Base from '@/layouts/Base.astro';
+---
+
+<Base
+  titulo="Página no encontrada"
+  descripcion="La página que buscas no existe. Vuelve al inicio de ecodigitalizarme."
+>
+  <section class="seccion error-page">
+    <div class="contenedor centrado">
+      <div class="error-page__codigo" aria-hidden="true">404</div>
+      <h1>Esta página no existe</h1>
+      <p style="margin-inline: auto; margin-bottom: 2rem;">
+        Puede que el enlace esté roto o la página se haya movido. No te preocupes, desde aquí puedes volver a donde necesitas estar.
+      </p>
+      <div class="error-page__acciones">
+        <a href="/" class="btn btn--primario">Volver al inicio →</a>
+        <a href="/servicios" class="btn btn--secundario">Ver servicios</a>
+        <a href="/blog" class="btn btn--secundario">Ir al blog</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+.error-page {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+}
+
+.error-page__codigo {
+  font-size: clamp(5rem, 15vw, 9rem);
+  font-weight: 800;
+  color: var(--verde-claro);
+  line-height: 1;
+  margin-bottom: 1rem;
+  letter-spacing: -0.05em;
+}
+
+.error-page h1 {
+  margin-bottom: 1rem;
+}
+
+.error-page__acciones {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+</style>

@@ -1,0 +1,418 @@
+---
+import Base from '@/layouts/Base.astro';
+
+const planes = [
+  {
+    nombre: 'Eco-Diagnóstico Express',
+    precio: '$85.000',
+    frecuencia: 'pago único',
+    descripcion: 'La puerta de entrada. Antes de invertir en cambios, entiende qué está fallando.',
+    incluye: [
+      'Análisis de velocidad y Core Web Vitals',
+      'Evaluación de huella de carbono digital',
+      'Auditoría UX básica',
+      'Revisión SEO on-page',
+      'Hoja de ruta de mejoras',
+      'Sesión de entrega de 30 min',
+    ],
+    cta: 'Empezar aquí',
+    nivel: 'entrada',
+  },
+  {
+    nombre: 'Estructura Green-Tech',
+    precio: '$550.000',
+    frecuencia: 'pago único',
+    descripcion: 'Tu sitio web desde cero. Hosting $0 para siempre, velocidad máxima y coherente con tus valores.',
+    incluye: [
+      'Diseño personalizado',
+      'Desarrollo en GitHub Pages',
+      'SEO técnico y on-page completo',
+      'Configuración de dominio',
+      'Velocidad de carga < 1s',
+      'Capacitación grabada',
+      'Garantía 30 días',
+    ],
+    cta: 'Lo quiero',
+    nivel: 'core',
+    destacado: true,
+  },
+  {
+    nombre: 'Sustentabilidad Digital Continua',
+    precio: '$45.000',
+    frecuencia: '/mes',
+    descripcion: 'Tu departamento de tecnología externo. Mantenimiento, métricas y ajustes mensuales.',
+    incluye: [
+      'Actualizaciones de seguridad',
+      'Monitoreo de rendimiento',
+      'Sesión mensual de métricas',
+      '2 ajustes de contenido/mes',
+      'Prioridad en incidentes',
+      'Informe de huella de carbono',
+    ],
+    cta: 'Activar soporte',
+    nivel: 'recurrente',
+  },
+];
+
+const packs = [
+  {
+    nombre: 'Pack Aceleración Pyme',
+    descripcion: 'Ideal para ganadores de Capital Semilla Sercotec.',
+    incluye: 'Eco-Diagnóstico + Estructura Green-Tech + configuración SEO',
+    precioNormal: '$635.000',
+    precioPack: '$520.000',
+    ahorro: '$115.000',
+  },
+  {
+    nombre: 'Pack Impacto Total',
+    descripcion: 'Para Pymes que quieren transformación completa. Acepta 3 cuotas.',
+    incluye: 'Estructura Green-Tech + 3 meses de Gestión de Contenidos + 3 meses de Soporte',
+    precioNormal: '$1.225.000',
+    precioPack: '$980.000',
+    ahorro: '$245.000',
+  },
+  {
+    nombre: 'Pack Comunidad Sustentable',
+    descripcion: 'Si dos Pymes de la misma red contratan juntas.',
+    incluye: 'Auditoría o desarrollo web para dos empresas del mismo ecosistema (Sistema B, Corfo, etc.)',
+    precioNormal: 'Precio individual',
+    precioPack: '20% off cada una',
+    ahorro: 'Variable',
+  },
+];
+
+const faqs = [
+  {
+    pregunta: '¿Por qué cobrar por el diagnóstico?',
+    respuesta: 'Lo que cobras no es el reporte, es el plan de acción. Muchas agencias dan el diagnóstico gratis para venderte un sitio de 2 millones después. Yo te doy la verdad técnica para que tú decidas con información real.',
+  },
+  {
+    pregunta: '¿GitHub Pages realmente es gratis para siempre?',
+    respuesta: 'Sí. GitHub Pages es una plataforma de Microsoft que aloja sitios estáticos sin costo. Solo pagas tu dominio (.cl cuesta unos $8.000/año). Sin hosting mensual, sin sorpresas.',
+  },
+  {
+    pregunta: '¿Qué pasa si necesito e-commerce o formularios?',
+    respuesta: 'Los sitios estáticos pueden integrar pasarelas de pago (Transbank, Stripe, MercadoPago) y formularios sin sacrificar la velocidad. Todo es modular y lo conversamos en el diagnóstico.',
+  },
+  {
+    pregunta: '¿Cuánto ahorro con GitHub Pages vs hosting tradicional?',
+    respuesta: 'Una web en agencia tradicional con hosting de $20.000/mes, en 2 años te cuesta $880.000. Mi web de $550.000 con hosting $0, en 2 años sigue siendo $550.000. Te ahorras $330.000 reales.',
+  },
+  {
+    pregunta: '¿Los precios incluyen IVA?',
+    respuesta: 'Los precios mostrados son valores netos. Si necesitas boleta o factura con IVA, se añade el 19% correspondiente.',
+  },
+];
+---
+
+<Base
+  titulo="Precios y planes"
+  descripcion="Precios transparentes sin sorpresas. Eco-Diagnóstico $85.000, Estructura Green-Tech $550.000, soporte mensual $45.000. Paquetes con descuento disponibles."
+>
+  <section class="page-hero seccion seccion--crema">
+    <div class="contenedor centrado">
+      <div class="etiqueta" style="margin-bottom: 1.25rem;">Sin sorpresas</div>
+      <h1>Precios transparentes</h1>
+      <p style="margin-inline: auto;">Lo que ves es lo que pagas. Sin costos ocultos, sin hosting mensual trampa, sin letras chicas.</p>
+    </div>
+  </section>
+
+  <!-- PLANES INDIVIDUALES -->
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="planes-grid">
+        {planes.map(p => (
+          <div class:list={['plan-card', { 'plan-card--destacado': p.destacado }]}>
+            {p.destacado && <div class="plan-card__badge">Más popular</div>}
+            <div class="etiqueta" style="margin-bottom: 0.75rem;">{p.nivel === 'entrada' ? 'Entrada' : p.nivel === 'core' ? 'Core' : 'Recurrente'}</div>
+            <h3>{p.nombre}</h3>
+            <p class="plan-card__descripcion">{p.descripcion}</p>
+            <div class="plan-card__precio">
+              <span class="plan-card__monto">{p.precio}</span>
+              <span class="plan-card__frecuencia">{p.frecuencia}</span>
+            </div>
+            <ul class="plan-card__incluye">
+              {p.incluye.map(item => (
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#E8F5EE"/><path d="M5 8l2 2 4-4" stroke="#5BAF83" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <a href="/contacto" class:list={['btn', p.destacado ? 'btn--primario' : 'btn--secundario']} style="width: 100%; justify-content: center; margin-top: auto;">
+              {p.cta} →
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKS -->
+  <section class="seccion seccion--crema">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <h2>Paquetes con descuento</h2>
+        <p>Combina servicios y ahorra. Diseñados para que la transformación completa sea accesible.</p>
+      </div>
+      <div class="grid-3">
+        {packs.map(pack => (
+          <div class="card pack-card">
+            <h3>{pack.nombre}</h3>
+            <p class="pack-card__descripcion">{pack.descripcion}</p>
+            <p class="pack-card__incluye-texto"><strong>Incluye:</strong> {pack.incluye}</p>
+            <div class="pack-card__precios">
+              <div class="pack-card__normal">
+                <small>Precio normal</small>
+                <span>{pack.precioNormal}</span>
+              </div>
+              <div class="pack-card__pack">
+                <small>Precio pack</small>
+                <strong>{pack.precioPack}</strong>
+              </div>
+              <div class="pack-card__ahorro">
+                Ahorro: {pack.ahorro}
+              </div>
+            </div>
+            <a href="/contacto" class="btn btn--secundario" style="width: 100%; justify-content: center;">
+              Me interesa →
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <div class="faq-lista">
+        {faqs.map(faq => (
+          <details class="faq-item">
+            <summary class="faq-item__pregunta">
+              {faq.pregunta}
+              <svg class="faq-item__icono" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <p class="faq-item__respuesta">{faq.respuesta}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--oscura">
+    <div class="contenedor centrado">
+      <h2>¿Todavía no sabes cuál elegir?</h2>
+      <p style="margin-inline: auto; color: var(--gris-claro); margin-bottom: 2rem;">Siempre empezamos con el diagnóstico. Primero entiendo tu situación, después te propongo lo que tiene más sentido para tu negocio.</p>
+      <a href="/contacto" class="btn btn--borde-blanco">Conversemos →</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+.page-hero {
+  padding-block: 4rem;
+}
+
+.planes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .planes-grid { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
+}
+
+.plan-card {
+  background: var(--blanco);
+  border: 1px solid rgba(61,68,71,0.08);
+  border-radius: var(--radio-lg);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+}
+
+.plan-card--destacado {
+  border-color: var(--verde-menta);
+  box-shadow: 0 0 0 1px var(--verde-menta), var(--sombra-lg);
+}
+
+.plan-card__badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--verde-menta);
+  color: var(--gris-oscuro);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.9rem;
+  border-radius: var(--radio-pill);
+  white-space: nowrap;
+}
+
+.plan-card h3 { font-size: 1.1rem; }
+
+.plan-card__descripcion {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.plan-card__precio {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding-block: 0.5rem;
+  border-top: 1px solid rgba(61,68,71,0.07);
+  border-bottom: 1px solid rgba(61,68,71,0.07);
+}
+
+.plan-card__monto {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--gris-oscuro);
+}
+
+.plan-card__frecuencia {
+  font-size: 0.8rem;
+  color: var(--gris-medio);
+}
+
+.plan-card__incluye {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.plan-card__incluye li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  color: var(--gris-oscuro);
+}
+
+.plan-card__incluye li svg { flex-shrink: 0; margin-top: 2px; }
+
+/* PACKS */
+.pack-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pack-card h3 { font-size: 1.05rem; }
+
+.pack-card__descripcion {
+  font-size: 0.875rem;
+  color: var(--gris-medio);
+}
+
+.pack-card__incluye-texto {
+  font-size: 0.875rem;
+}
+
+.pack-card__precios {
+  background-color: var(--crema);
+  border-radius: var(--radio-md);
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.pack-card__normal,
+.pack-card__pack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.pack-card__normal small,
+.pack-card__pack small {
+  font-size: 0.75rem;
+  color: var(--gris-medio);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pack-card__normal span {
+  font-size: 0.95rem;
+  color: var(--gris-medio);
+  text-decoration: line-through;
+}
+
+.pack-card__pack strong {
+  font-size: 1.1rem;
+  color: var(--verde-oscuro);
+}
+
+.pack-card__ahorro {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--verde-oscuro);
+  background-color: var(--verde-claro);
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radio-sm);
+  text-align: center;
+}
+
+/* FAQ */
+.faq-lista {
+  max-width: 720px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.faq-item {
+  border: 1px solid rgba(61,68,71,0.08);
+  border-radius: var(--radio-md);
+  overflow: hidden;
+}
+
+.faq-item__pregunta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color var(--transicion);
+  gap: 1rem;
+}
+
+.faq-item__pregunta::-webkit-details-marker { display: none; }
+
+.faq-item__pregunta:hover { background-color: var(--crema); }
+
+.faq-item[open] .faq-item__pregunta { background-color: var(--crema); }
+
+.faq-item__icono {
+  flex-shrink: 0;
+  color: var(--gris-medio);
+  transition: transform var(--transicion);
+}
+
+.faq-item[open] .faq-item__icono { transform: rotate(180deg); }
+
+.faq-item__respuesta {
+  padding: 0 1.25rem 1.1rem;
+  font-size: 0.9rem;
+  color: var(--gris-medio);
+  line-height: 1.7;
+  max-width: none;
+}
+</style>
